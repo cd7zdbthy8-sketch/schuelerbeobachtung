@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Beobachtung">
+<title>Schülerbeobachtung</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main>
+  <section id="sperre">
+    <h1>Schülerbeobachtung</h1>
+    <p id="sperrtext"></p>
+    <form id="anmeldung">
+      <input id="passwort" type="password" placeholder="Passwort" autocomplete="current-password" required>
+      <input id="passwort2" type="password" placeholder="Passwort wiederholen" autocomplete="new-password" hidden>
+      <button>Öffnen</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <nav>
+      <button data-seite="erfassen" aria-current="page">Erfassen</button>
+      <button data-seite="verlauf">Verlauf</button>
+      <button data-seite="abgleich">Abgleich</button>
+    </nav>
+
+    <section id="erfassen">
+      <form id="neu">
+        <div id="chips" class="chips"></div>
+        <div class="zeile">
+          <input id="name" placeholder="Neuer Schüler (Name oder Kürzel)" maxlength="30" autocapitalize="words" autocomplete="off">
+          <button id="dazu" type="button">Hinzufügen</button>
+        </div>
+        <p id="auswahl" class="kopf" aria-live="polite"></p>
+        <textarea id="text" rows="4" placeholder="Beobachtung – zum Diktieren das Mikrofon der Tastatur nutzen" required></textarea>
+        <p id="warnung" class="warnung" hidden>Klingt nach Note, Gesundheit, Familie oder Ordnungsmaßnahme. Das gehört nicht in die App.</p>
+        <div class="kategorien">
+          <label><input type="radio" name="kategorie" value="arbeitsverhalten" required> Arbeit</label>
+          <label><input type="radio" name="kategorie" value="sozialverhalten"> Sozial</label>
+          <label><input type="radio" name="kategorie" value="lernstand"> Lernstand</label>
+        </div>
+        <button class="haupt">Speichern</button>
+      </form>
+    </section>
+
+    <section id="verlauf" hidden>
+      <div class="filter">
+        <select id="f-name" aria-label="Schüler"></select>
+        <select id="f-kategorie" aria-label="Kategorie">
+          <option value="">Alle Kategorien</option>
+          <option value="arbeitsverhalten">Arbeit</option>
+          <option value="sozialverhalten">Sozial</option>
+          <option value="lernstand">Lernstand</option>
+        </select>
+        <label>von <input id="f-von" type="date"></label>
+        <label>bis <input id="f-bis" type="date"></label>
+        <button id="drucken" type="button">Drucken / PDF</button>
+      </div>
+      <details><summary>Lange nichts notiert</summary><ul id="lange"></ul></details>
+      <details class="verwaltung"><summary>Schülerliste</summary><ul id="liste-namen"></ul></details>
+      <ul id="liste"></ul>
+    </section>
+
+    <section id="abgleich" hidden>
+      <h2>1. Aus iCloud laden</h2>
+      <p>Wähle die Datei <b>beobachtungen.txt</b> in iCloud Drive. Beim allerersten Mal überspringen.</p>
+      <input id="datei" type="file" accept=".txt,text/plain">
+      <h2>2. In iCloud speichern</h2>
+      <p>Speichere in denselben Ordner und <b>ersetze</b> die alte Datei.</p>
+      <button id="sichern" class="haupt" type="button">Datei speichern</button>
+    </section>
+    <p id="meldung" role="status"></p>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+{ "name": "Schülerbeobachtung", "short_name": "Beobachtung", "start_url": ".", "display": "standalone",
+  "background_color": "#ffffff", "theme_color": "#1f6f5c", "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }] }

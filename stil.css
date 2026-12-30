@@ -1,0 +1,25 @@
+:root { color-scheme: light dark; --akzent: #1f6f5c; }
+[hidden] { display: none !important; }
+body { font: 17px/1.45 system-ui, sans-serif; margin: 0; padding: env(safe-area-inset-top) 16px 40px; }
+main { max-width: 640px; margin: 0 auto; }
+h1 { font-size: 1.5rem; } h2 { font-size: 1.1rem; }
+input, textarea, select, button { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid #8886; box-sizing: border-box; }
+form { display: grid; gap: 10px; }
+textarea, #passwort, #passwort2 { width: 100%; }
+.zeile { display: flex; gap: 8px; }
+.zeile input { flex: 1; min-width: 0; }
+#auswahl { margin: 0; }
+.chips button[aria-pressed="true"] { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+button { cursor: pointer; }
+.haupt, nav button[aria-current] { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+nav { display: flex; gap: 8px; margin: 14px 0; }
+nav button { flex: 1; }
+.chips, .filter { display: flex; flex-wrap: wrap; gap: 8px; }
+.kategorien { display: flex; gap: 8px; }
+.kategorien label { flex: 1; border: 1px solid #8886; border-radius: 10px; padding: 10px 6px; text-align: center; }
+.warnung { color: #c0392b; margin: 0; }
+ul { list-style: none; padding: 0; }
+li { border-bottom: 1px solid #8884; padding: 10px 0; }
+.kopf { font-size: .85rem; opacity: .7; }
+.weg { font-size: .8rem; padding: 4px 8px; margin-top: 6px; }
+@media print { nav, .filter, details, .verwaltung, .weg, #meldung { display: none !important; } }
